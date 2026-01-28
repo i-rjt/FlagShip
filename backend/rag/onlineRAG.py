@@ -4,7 +4,7 @@ from langchain_ollama import OllamaLLM
 from langchain_text_splitters import RecursiveCharacterTextSplitter #Convert data into chunks
 from langchain_huggingface import HuggingFaceEmbeddings  #Mathematical conversion of similarity
 from langchain_community.vectorstores import FAISS  #DB 
-#from pdf_rag import pdf_reader
+
 
 llm = OllamaLLM(model="gemma:2b",temperature=0.8) #model
 
@@ -63,50 +63,6 @@ def webSearchAgent(question):
         answers[title] = llm.invoke(ans)
     return answers,context
     
-#file_path="./data/systemdesign.pdf"
-#pdf_vector_database =  pdf_reader(file_path)
-
-#def pdf_agent():
-#        document = pdf_vector_database.similarity_search(question,k=10)#
-
-#        if document: 
-#                context = "\n".join([doc.text_content for doc in document])#
-
-#                prompt = {
-#                        "Simple Explanation": f"""
-#                 Explain the topic in very simple words.
-#                 Use examples.#
-
-#                 Context:
-#                 {context}#
-
-#                 Question:
-#                 {question}
-#                 """,
-#                         "Detailed Explanation": f"""
-#                 Explain the topic in detail with proper reasoning.#
-
-#                 Context:
-#                 {context}#
-
-#                 Question:
-#                 {question}
-#                 """,
-#                         "Exam Ready Answer": f"""
-#                 Answer the question in an exam-ready format
-#                 with key points and short paragraphs.#
-
-#                 Context:
-#                 {context}#
-
-#                 Question:
-#                 {question}
-#                 """ }#
-
-#                answer = llm.invoke(prompt)
-#                return answer 
-
-       # return webSearchAgent(question)
 
 #result=webSearchAgent("Who is superman ?")
 
